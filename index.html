@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sirf Tum — Meri Rukhi 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,500&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8334a;
+    --deep-rose: #c0142c;
+    --blush: #f7c5cc;
+    --cream: #fff9f5;
+    --gold: #d4a847;
+    --gold-light: #f0d080;
+    --dark: #1a0a0f;
+    --magenta: #c2185b;
+    --soft-pink: #fce4ec;
+    --midnight: #0d0510;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--midnight);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, #ff6b8a, #e8334a);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    width: 8px; height: 8px;
+    background: rgba(232,51,74,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 18px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(13,5,16,0.95), transparent);
+  }
+  .nav-brand {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a {
+    color: var(--blush);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    opacity: 0.8;
+  }
+  .nav-links a:hover { color: var(--gold-light); opacity: 1; }
+
+  /* FLOATING HEARTS */
+  .hearts-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .floating-heart {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    font-size: 1.2rem;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* TOUCH RIPPLE */
+  .ripple {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rippleOut 0.8s ease-out forwards;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+  @keyframes rippleOut {
+    0% { width: 0; height: 0; opacity: 0.8; border: 2px solid var(--rose); }
+    100% { width: 200px; height: 200px; opacity: 0; border: 1px solid var(--gold); }
+  }
+
+  /* ===================== PAGE 1 — COVER ===================== */
+  #page1 {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .page1-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, #3d0820 0%, #1a0510 40%, #0d0510 100%);
+  }
+  .page1-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbPulse 6s ease-in-out infinite alternate;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(200,20,60,0.15); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(212,168,71,0.1); bottom: -50px; left: -80px; animation-delay: -3s; }
+  .orb3 { width: 300px; height: 300px; background: rgba(232,51,74,0.12); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -1.5s; }
+  @keyframes orbPulse {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.3); opacity: 1; }
+  }
+
+  .page1-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .cover-tag {
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeInUp 1s 0.3s forwards;
+    margin-bottom: 20px;
+  }
+  .cover-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 11rem);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #f7c5cc 0%, #e8334a 35%, #d4a847 65%, #f7c5cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeInUp 1s 0.6s forwards, shimmerText 4s 1.6s ease-in-out infinite;
+    background-size: 300%;
+  }
+  @keyframes shimmerText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .cover-subtitle {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--blush);
+    font-style: italic;
+    opacity: 0;
+    animation: fadeInUp 1s 1s forwards;
+    margin-top: 10px;
+    letter-spacing: 2px;
+  }
+  .cover-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--gold-light);
+    direction: rtl;
+    margin-top: 30px;
+    opacity: 0;
+    animation: fadeInUp 1s 1.3s forwards;
+    line-height: 2.5;
+    text-shadow: 0 0 30px rgba(212,168,71,0.5);
+  }
+  .cover-heart-big {
+    font-size: 5rem;
+    opacity: 0;
+    animation: fadeInUp 1s 1.6s forwards, heartBeat 1.5s 2.6s ease-in-out infinite;
+    margin-top: 20px;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(232,51,74,0.8));
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    56% { transform: scale(1); }
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeInUp 1s 2s forwards;
+    text-align: center;
+    color: var(--blush);
+  }
+  .scroll-arrow {
+    display: block;
+    width: 2px; height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--rose));
+    margin: 10px auto 0;
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===================== SECTION STYLES ===================== */
+  .section {
+    min-height: 100vh;
+    position: relative;
+    padding: 120px 40px 80px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .section-inner { max-width: 1100px; width: 100%; z-index: 2; position: relative; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-style: italic;
+    line-height: 1.1;
+    margin-bottom: 30px;
+  }
+  .gold-text { color: var(--gold-light); }
+  .rose-text { color: var(--rose); }
+  .blush-text { color: var(--blush); }
+
+  .divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 30px 0;
+  }
+  .divider-center { margin: 30px auto; }
+
+  /* ===================== PAGE 2 — 99 VERSES ===================== */
+  #page2 {
+    background: linear-gradient(160deg, #120308 0%, #1a050e 50%, #0f0315 100%);
+  }
+  .verses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .verse-card {
+    background: linear-gradient(135deg, rgba(232,51,74,0.06), rgba(212,168,71,0.04));
+    border: 1px solid rgba(232,51,74,0.15);
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+    overflow: hidden;
+  }
+  .verse-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(232,51,74,0.1), rgba(212,168,71,0.05));
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+  .verse-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(212,168,71,0.4);
+    box-shadow: 0 20px 60px rgba(232,51,74,0.2), 0 0 40px rgba(212,168,71,0.1);
+  }
+  .verse-card:hover::before { opacity: 1; }
+  .verse-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+  .verse-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--blush);
+    font-style: italic;
+  }
+  .verse-heart {
+    position: absolute;
+    top: 14px; right: 18px;
+    font-size: 0.9rem;
+    opacity: 0.3;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .verse-card:hover .verse-heart { opacity: 0.9; transform: scale(1.3); }
+
+  /* ===================== PAGE 3 — URDU POETRY ===================== */
+  #page3 {
+    background: radial-gradient(ellipse at 70% 30%, #1e0612 0%, #0d0510 60%);
+  }
+  .urdu-poem-block {
+    background: linear-gradient(135deg, rgba(212,168,71,0.06), rgba(232,51,74,0.04));
+    border-left: 3px solid var(--gold);
+    padding: 40px 50px;
+    margin: 30px 0;
+    border-radius: 0 20px 20px 0;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .urdu-poem-block:hover {
+    transform: translateX(8px);
+    background: linear-gradient(135deg, rgba(212,168,71,0.12), rgba(232,51,74,0.08));
+    box-shadow: -3px 0 30px rgba(212,168,71,0.3);
+  }
+  .urdu-line {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    direction: rtl;
+    text-align: right;
+    line-height: 3;
+    color: var(--gold-light);
+    text-shadow: 0 0 20px rgba(212,168,71,0.3);
+  }
+  .urdu-translation {
+    font-size: 0.95rem;
+    color: rgba(247,197,204,0.6);
+    font-style: italic;
+    margin-top: 10px;
+    text-align: right;
+    direction: rtl;
+  }
+  .poem-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: var(--rose);
+    margin-bottom: 20px;
+  }
+
+  /* ===================== PAGE 4 — MESSAGES ===================== */
+  #page4 {
+    background: linear-gradient(180deg, #0d0510 0%, #1a080f 50%, #120308 100%);
+  }
+  .message-bubbles {
+    display: flex; flex-direction: column; gap: 25px;
+    max-width: 700px; margin: 40px auto 0;
+  }
+  .msg-bubble {
+    padding: 28px 36px;
+    border-radius: 30px;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .msg-bubble.visible { opacity: 1; transform: translateX(0); }
+  .msg-left {
+    background: linear-gradient(135deg, rgba(232,51,74,0.15), rgba(200,20,60,0.08));
+    border: 1px solid rgba(232,51,74,0.25);
+    border-radius: 30px 30px 30px 5px;
+    align-self: flex-start;
+    margin-right: 60px;
+  }
+  .msg-right {
+    background: linear-gradient(135deg, rgba(212,168,71,0.12), rgba(200,120,30,0.08));
+    border: 1px solid rgba(212,168,71,0.2);
+    border-radius: 30px 30px 5px 30px;
+    align-self: flex-end;
+    margin-left: 60px;
+    transform: translateX(60px);
+  }
+  .msg-right.visible { transform: translateX(0); }
+  .msg-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--cream);
+  }
+  .msg-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.3rem;
+    direction: rtl;
+    color: var(--gold-light);
+    margin-top: 10px;
+    text-shadow: 0 0 15px rgba(212,168,71,0.4);
+    line-height: 2.5;
+  }
+  .msg-from {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 12px;
+    opacity: 0.5;
+    color: var(--gold);
+  }
+
+  /* ===================== PAGE 5 — PROMISES ===================== */
+  #page5 {
+    background: radial-gradient(ellipse at 50% 50%, #1e0518 0%, #0d0510 100%);
+  }
+  .promise-list {
+    margin-top: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 25px;
+  }
+  @media(max-width: 600px) { .promise-list { grid-template-columns: 1fr; } }
+  .promise-item {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 24px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(232,51,74,0.1);
+    transition: all 0.3s ease;
+    opacity: 0; transform: translateY(30px);
+  }
+  .promise-item.visible { opacity: 1; transform: translateY(0); }
+  .promise-item:hover {
+    background: rgba(232,51,74,0.07);
+    border-color: rgba(212,168,71,0.3);
+    transform: translateY(-4px);
+  }
+  .promise-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .promise-text { font-size: 1.05rem; line-height: 1.7; color: var(--blush); }
+
+  /* ===================== PAGE 6 — FINAL LOVE LETTER ===================== */
+  #page6 {
+    background: linear-gradient(135deg, #0d0510 0%, #1a0508 50%, #0d0510 100%);
+    text-align: center;
+  }
+  .letter-content {
+    max-width: 750px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(232,51,74,0.06), rgba(212,168,71,0.04));
+    border: 1px solid rgba(212,168,71,0.2);
+    border-radius: 30px;
+    padding: 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .letter-content::before {
+    content: '❤';
+    position: absolute; top: -30px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 60px;
+    filter: drop-shadow(0 0 30px rgba(232,51,74,0.8));
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+  .letter-text {
+    font-size: 1.2rem;
+    line-height: 2;
+    color: var(--cream);
+    margin-bottom: 30px;
+  }
+  .letter-urdu-final {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 2rem;
+    direction: rtl;
+    color: var(--gold-light);
+    line-height: 3;
+    text-shadow: 0 0 30px rgba(212,168,71,0.5);
+    margin: 30px 0;
+  }
+  .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: var(--rose);
+    margin-top: 30px;
+    animation: heartBeat 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(232,51,74,0.5));
+  }
+
+  /* PARTICLE BURST on click */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 9998;
+    animation: particleFly 1s ease-out forwards;
+  }
+  @keyframes particleFly {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* REVEAL ON SCROLL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 15px 20px; }
+    .nav-links { display: none; }
+    .section { padding: 100px 20px 60px; }
+    .urdu-poem-block { padding: 25px 25px; }
+    .letter-content { padding: 50px 25px; }
+    .msg-left { margin-right: 20px; }
+    .msg-right { margin-left: 20px; }
+  }
+
+  /* STARS */
+  .stars-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Stars Canvas -->
+<canvas class="stars-canvas" id="starsCanvas"></canvas>
+
+<!-- Floating Hearts Background -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Rukhi 💕</div>
+  <div class="nav-links">
+    <a href="#page1">Home</a>
+    <a href="#page2">99 Verses</a>
+    <a href="#page3">Urdu Poetry</a>
+    <a href="#page4">My Heart</a>
+    <a href="#page5">Promises</a>
+    <a href="#page6">Letter</a>
+  </div>
+</nav>
+
+<!-- ========== PAGE 1 — COVER ========== -->
+<section id="page1">
+  <div class="page1-bg"></div>
+  <div class="page1-orb orb1"></div>
+  <div class="page1-orb orb2"></div>
+  <div class="page1-orb orb3"></div>
+  <div class="page1-content">
+    <p class="cover-tag">✦ Sirf Aur Sirf ✦</p>
+    <h1 class="cover-name">Rukhi</h1>
+    <p class="cover-subtitle">My Everything · My Soul · My Ishq</p>
+    <div class="cover-urdu">
+      تو ہے تو سب کچھ ہے مجھے<br>
+      تیرے بغیر میں ادھورا ہوں
+    </div>
+    <span class="cover-heart-big">♥</span>
+  </div>
+  <div class="scroll-hint">
+    <span style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase;">Scroll with love</span>
+    <span class="scroll-arrow"></span>
+  </div>
+</section>
+
+<!-- ========== PAGE 2 — 99 VERSES ========== -->
+<section id="page2" class="section">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ From My Heart ✦</p>
+    <h2 class="section-title reveal">99 Verses <span class="gold-text">For Rukhi</span></h2>
+    <p class="reveal" style="color:var(--blush); font-size:1.1rem; line-height:1.8; max-width:600px;">
+      Every verse breathes your name. Every word carries the weight of all the love I feel for you, my Rukhi.
+    </p>
+    <div class="divider"></div>
+    <div class="verses-grid" id="versesGrid"></div>
+  </div>
+</section>
+
+<!-- ========== PAGE 3 — URDU POETRY ========== -->
+<section id="page3" class="section">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Mere Dil Ki Baat ✦</p>
+    <h2 class="section-title reveal"><span class="gold-text">Urdu</span> Poetry</h2>
+    <p class="reveal" style="color:var(--blush); font-size:1.1rem; line-height:1.8; max-width:600px;">
+      These words were born in the silence of my love for you, Rukhi — written in the ink of my soul.
+    </p>
+    <div class="divider"></div>
+    <div id="urduPoetry"></div>
+  </div>
+</section>
+
+<!-- ========== PAGE 4 — MESSAGES ========== -->
+<section id="page4" class="section">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Jo Main Kehna Chahta Hoon ✦</p>
+    <h2 class="section-title reveal">My Heart <span class="rose-text">Speaks</span></h2>
+    <div class="message-bubbles" id="messageBubbles"></div>
+  </div>
+</section>
+
+<!-- ========== PAGE 5 — PROMISES ========== -->
+<section id="page5" class="section">
+  <div class="section-inner">
+    <p class="section-label reveal">✦ Mere Waade ✦</p>
+    <h2 class="section-title reveal">Promises I Keep <span class="gold-text">For You</span></h2>
+    <div class="promise-list" id="promiseList"></div>
+  </div>
+</section>
+
+<!-- ========== PAGE 6 — FINAL LETTER ========== -->
+<section id="page6" class="section">
+  <div class="section-inner">
+    <p class="section-label reveal" style="text-align:center">✦ Aakhri Baat ✦</p>
+    <h2 class="section-title reveal" style="text-align:center; margin-bottom:40px;">
+      A Letter To <span class="rose-text">My Rukhi</span>
+    </h2>
+    <div class="letter-content reveal">
+      <p class="letter-text">
+        My dearest Rukhi, my jan, my everything — if the universe ever asked me what my greatest miracle was,
+        I would say it was the moment you entered my world. You are the poem I never had words for,
+        the prayer that came true before I even knew what to ask for. Every heartbeat I have is yours.
+        Every breath I take carries your name in it. You are not just someone I love —
+        you are the reason I understand what love even means.
+      </p>
+      <p class="letter-text">
+        In your eyes, I found a home. In your smile, I found peace I had never known. When you speak,
+        the whole world goes quiet and all I hear is you. I could travel every corner of this earth
+        and still know that my destination was always you, always your heart.
+      </p>
+      <div class="letter-urdu-final">
+        تو میری روح کا سکون ہے<br>
+        تو میری زندگی کا نور ہے<br>
+        جہاں تو ہے، وہاں میری جنت ہے<br>
+        رکھی، تو میری سب سے بڑی دعا ہے
+      </div>
+      <p class="letter-text">
+        I promise to love you every single day — on easy days and hard days, on sunny days and stormy ones.
+        You are the only one, Rukhi. Only you. Forever and beyond.
+      </p>
+      <div class="signature">Always sta ym JAN ♥</div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ========== DATA ==========
+const verses = [
+  { n: "01", t: "Your name is the sweetest prayer my lips have ever learned to say." },
+  { n: "02", t: "Every star in the sky is a word I've saved to describe how much I love you." },
+  { n: "03", t: "In the quiet of midnight, it is your voice that fills the silence of my soul." },
+  { n: "04", t: "You are the reason every morning feels like a gift I didn't deserve." },
+  { n: "05", t: "If love were a language, every sentence I know begins and ends with you, Rukhi." },
+  { n: "06", t: "My heart learned to beat in rhythm only when you were near." },
+  { n: "07", t: "You are not just beautiful — you are the kind of beautiful that heals." },
+  { n: "08", t: "I could write a thousand pages and still not capture the way you make me feel." },
+  { n: "09", t: "Your laughter is the music the whole universe pauses to listen to." },
+  { n: "10", t: "In every lifetime I believe I would find my way back to you." },
+  { n: "11", t: "You are my favorite kind of home — warm, safe, and full of light." },
+  { n: "12", t: "The way you look at me makes me believe I might actually be worth something." },
+  { n: "13", t: "You are the poem I keep reading even when I know every word." },
+  { n: "14", t: "My soul found its twin the day it found you, my Rukhi." },
+  { n: "15", t: "Every sunset is more beautiful because I know you are under the same sky." },
+  { n: "16", t: "You are the answer to every question I was afraid to ask." },
+  { n: "17", t: "Even my dreams are crowded with you — you leave no room for anything else." },
+  { n: "18", t: "You are the warmth that stays even after the fire goes out." },
+  { n: "19", t: "Loving you is the easiest thing I have ever done." },
+  { n: "20", t: "You are my greatest adventure and my most peaceful resting place." },
+  { n: "21", t: "The universe conspired for centuries just to bring us to this moment." },
+  { n: "22", t: "You are the light that lives inside every dark corner of my heart." },
+  { n: "23", t: "In your eyes I see every tomorrow I ever wanted." },
+  { n: "24", t: "You changed the way I see myself, and for that I am endlessly grateful." },
+  { n: "25", t: "My love for you is not a feeling — it is a decision I make every single day." },
+  { n: "26", t: "You are the most breathtaking thing about my ordinary life." },
+  { n: "27", t: "When you smile, the whole world leans in to watch." },
+  { n: "28", t: "There is no version of me that does not love you." },
+  { n: "29", t: "You are the sweetest ache I have ever known." },
+  { n: "30", t: "Everything good in me points toward you like a compass finding north." },
+  { n: "31", t: "Your presence is a kind of magic that makes even silence feel full." },
+  { n: "32", t: "I fall for you every single day like it is the very first time." },
+  { n: "33", t: "You are the dream I am most grateful to be living." },
+  { n: "34", t: "My heart has only ever known one address — and it is yours." },
+  { n: "35", t: "You carry grace in every small thing you do." },
+  { n: "36", t: "Rukhi, you are the reason I believe in something greater than myself." },
+  { n: "37", t: "You are the pause before music begins — full of anticipation and wonder." },
+  { n: "38", t: "I love you in ways even words are too small to hold." },
+  { n: "39", t: "You are the calm that follows every storm inside me." },
+  { n: "40", t: "Your love is the only map I need to find my way home." },
+  { n: "41", t: "You are my favorite thought at the end of every long day." },
+  { n: "42", t: "There is a gentleness in you that the whole world needs more of." },
+  { n: "43", t: "You are made of moonlight and soft rain and everything kind." },
+  { n: "44", t: "My love for you grows in the quiet, like roots that reach deep." },
+  { n: "45", t: "You are the most important chapter in the story of who I am." },
+  { n: "46", t: "Even the word 'beautiful' feels inadequate when I think of you." },
+  { n: "47", t: "You are the song that stays in my head on every happy day." },
+  { n: "48", t: "Loving you taught me what it means to truly give." },
+  { n: "49", t: "You are the one thought that makes every other thought make sense." },
+  { n: "50", t: "Half of all my happiness has your name written on it." },
+  { n: "51", t: "You deserve every flower, every star, every soft and golden thing." },
+  { n: "52", t: "I want to be the reason your eyes light up, every single day." },
+  { n: "53", t: "You are not just my love — you are my peace." },
+  { n: "54", t: "The world is a warmer place because you exist in it." },
+  { n: "55", t: "Your kindness is a kind of superpower that you use without even noticing." },
+  { n: "56", t: "I count myself lucky in ways I cannot measure for finding you." },
+  { n: "57", t: "You are the person I want beside me in every chapter." },
+  { n: "58", t: "Your voice is the sound that untangles all my worries." },
+  { n: "59", t: "I am better — kinder, softer, braver — because of loving you." },
+  { n: "60", t: "You are the reason love songs finally started making sense to me." },
+  { n: "61", t: "Every time you look at me, I feel like I have been found." },
+  { n: "62", t: "You hold my heart with such tenderness, I never want it back." },
+  { n: "63", t: "You are the miracle I did not expect and cannot live without." },
+  { n: "64", t: "When I am with you, the world shrinks down to just the two of us." },
+  { n: "65", t: "Your love is the safest place I have ever known." },
+  { n: "66", t: "You are my favorite kind of beautiful — the kind that deepens over time." },
+  { n: "67", t: "I would choose you in every universe, in every lifetime, without hesitation." },
+  { n: "68", t: "You are the anchor that keeps me from drifting too far from myself." },
+  { n: "69", t: "The way you care for others shows the extraordinary size of your heart." },
+  { n: "70", t: "You are not just someone I love — you are someone I admire deeply." },
+  { n: "71", t: "Every laugh we share is a small treasure I carry everywhere." },
+  { n: "72", t: "You are the specific shade of gold that makes everything else look brighter." },
+  { n: "73", t: "I never knew what home felt like until I felt your hand in mine." },
+  { n: "74", t: "You are brave in ways you do not give yourself credit for." },
+  { n: "75", t: "My love for you is quiet and certain, like stars that stay through morning." },
+  { n: "76", t: "You are the reason I want to become the best version of myself." },
+  { n: "77", t: "You are worth every prayer I have ever whispered." },
+  { n: "78", t: "There is no storm too big when I know you are on the other side of it." },
+  { n: "79", t: "You are my constant, my compass, my always." },
+  { n: "80", t: "In a world of noise, your silence is where I rest." },
+  { n: "81", t: "You are the story I want to keep reading until my very last page." },
+  { n: "82", t: "I would walk every impossible road just to reach you." },
+  { n: "83", t: "Your presence turns ordinary moments into sacred ones." },
+  { n: "84", t: "You are my prayer in human form, Rukhi." },
+  { n: "85", t: "The love I have for you is bigger than any language can hold." },
+  { n: "86", t: "You are the sweetest truth I have ever believed in." },
+  { n: "87", t: "With you, I have everything. Without you, I need nothing else to know I am lost." },
+  { n: "88", t: "You fill every empty space in me with something warm and gold." },
+  { n: "89", t: "I love who I am when I am yours." },
+  { n: "90", t: "You are the kind of love that teaches you what love is supposed to be." },
+  { n: "91", t: "Every word of kindness you have ever spoken still lives in my memory." },
+  { n: "92", t: "You are my sunrise on every dark morning." },
+  { n: "93", t: "There is no distance that could quiet the love I carry for you." },
+  { n: "94", t: "You are the only wish I would ever use on a shooting star." },
+  { n: "95", t: "You are magnificent — and I hope you feel that every single day." },
+  { n: "96", t: "My love for you is not the kind that fades — it is the kind that grows." },
+  { n: "97", t: "You are the best thing that has ever happened to me, without question." },
+  { n: "98", t: "Every single day with you is the best day of my life." },
+  { n: "99", t: "Rukhi — you are my ishq, my jan, my everything. Always. Forever. Only you." }
+];
+
+const urduPoems = [
+  {
+    title: "تیری آنکھیں",
+    lines: [
+      "تیری آنکھوں میں ڈوبا تو سمندر مل گیا",
+      "ایک نظر میں میرا سارا جہاں بدل گیا",
+      "رکھی، تو جب دیکھتی ہے مجھے",
+      "لگتا ہے کہ خدا نے مجھے پہچان لیا"
+    ],
+    translation: "In your eyes I found an ocean — one look and my whole world changed. Rukhi, when you look at me, it feels like God finally recognized me."
+  },
+  {
+    title: "میرا عشق",
+    lines: [
+      "تو نہیں تو سانسیں بھی بوجھ لگتی ہیں",
+      "تو ہے تو ہر مشکل راہ سہل لگتی ہے",
+      "عشق تیرا میری روح میں اُتر گیا ہے",
+      "اب یہ محبت میری پہچان بن گئی ہے"
+    ],
+    translation: "Without you, even breathing feels like a burden. With you, every difficult path becomes easy. Your love has entered the depths of my soul — this love has become my very identity."
+  },
+  {
+    title: "تو میری دعا ہے",
+    lines: [
+      "میں نے مانگا تھا کچھ رب سے خاموشی میں",
+      "اور تجھے دیکھا تو سمجھا، دعا قبول ہوئی",
+      "رکھی، تو میری سب سے مقدس خواہش ہے",
+      "تجھ سے ملنا میری قسمت کا حسین موڑ ہوا"
+    ],
+    translation: "I had asked for something from God in silence — and when I saw you, I understood my prayer was answered. Rukhi, you are my most sacred wish. Meeting you was the most beautiful turn of my fate."
+  },
+  {
+    title: "نور میرا",
+    lines: [
+      "جب اندھیرا چھا جاتا ہے اندر میرے",
+      "تیری یاد ہی چراغ بن جاتی ہے",
+      "تیری مسکراہٹ کا کیا کہوں",
+      "یہ تو میرے دل کا سکون بن گئی ہے"
+    ],
+    translation: "When darkness spreads inside me, your memory becomes the lamp that lights my way. What can I say about your smile — it has become the peace of my heart."
+  },
+  {
+    title: "ہمیشہ تیرا",
+    lines: [
+      "یہ دل، یہ جان، یہ سانسیں سب تیری ہیں",
+      "ہر لمحہ جو گزرے وہ تیرے نام کا ہے",
+      "رکھی، قسم ہے مجھے اس محبت کی",
+      "جب تک یہ دل دھڑکے، تیرا نام لے گا"
+    ],
+    translation: "This heart, this soul, these breaths — all are yours. Every passing moment belongs to your name. Rukhi, I swear by this love — as long as this heart beats, it will take your name."
+  }
+];
+
+const messages = [
+  { side: 'left', text: "Good morning, my Rukhi. Before I even open my eyes fully, the first thought is always you.", urdu: "صبح ہوتے ہی پہلا خیال تیرا ہوتا ہے", from: "From My Heart" },
+  { side: 'right', text: "You are not just the person I love — you are the feeling of being home, wherever we are.", urdu: "تو گھر ہے میرا، جہاں بھی ہو", from: "To You, Always" },
+  { side: 'left', text: "Sometimes I just stop and think — how did I get this lucky to have someone like you?", urdu: "تجھے پا کر میں نے خود کو پا لیا", from: "From My Soul" },
+  { side: 'right', text: "I promise you, Rukhi — my love for you is not a season. It is the whole year, every year.", urdu: "میری محبت موسم نہیں، یہ تو ہمیشہ کی بات ہے", from: "Your Person" },
+  { side: 'left', text: "Even on the hardest days, the thought of your smile is enough to keep me going.", urdu: "تیری مسکراہٹ میری طاقت ہے", from: "Forever Yours" },
+  { side: 'right', text: "You deserve everything beautiful in this world, my jan. Everything. Without exception.", urdu: "رکھی، تو ہر خوبصورت چیز کی حقدار ہے", from: "With All My Love" }
+];
+
+const promises = [
+  { icon: "🌹", text: "To love you on your worst days as fiercely as on your best." },
+  { icon: "⭐", text: "To always be your safe space — no judgment, only warmth." },
+  { icon: "🌙", text: "To make sure you never forget how extraordinary you are." },
+  { icon: "💌", text: "To tell you I love you not just in words but in every small action." },
+  { icon: "🤝", text: "To stand beside you through every storm without letting go." },
+  { icon: "🌺", text: "To celebrate every part of you — even the parts you doubt." },
+  { icon: "✨", text: "To keep choosing you, every single day, without hesitation." },
+  { icon: "🕊️", text: "To give you a love that feels like peace, not pressure." },
+  { icon: "💛", text: "To make you laugh until your stomach hurts, as often as I can." },
+  { icon: "🫀", text: "To protect your heart like it is the most precious thing I own — because it is." }
+];
+
+// ========== RENDER VERSES ==========
+const grid = document.getElementById('versesGrid');
+verses.forEach(v => {
+  const card = document.createElement('div');
+  card.className = 'verse-card';
+  card.innerHTML = `<div class="verse-num">Verse ${v.n}</div><div class="verse-text">"${v.t}"</div><div class="verse-heart">♥</div>`;
+  grid.appendChild(card);
+});
+
+// ========== RENDER URDU POETRY ==========
+const urduContainer = document.getElementById('urduPoetry');
+urduPoems.forEach(poem => {
+  const block = document.createElement('div');
+  block.className = 'urdu-poem-block reveal';
+  block.innerHTML = `
+    <div class="poem-title">✦ ${poem.title} ✦</div>
+    ${poem.lines.map(l => `<div class="urdu-line">${l}</div>`).join('')}
+    <div class="urdu-translation">${poem.translation}</div>
+  `;
+  urduContainer.appendChild(block);
+});
+
+// ========== RENDER MESSAGES ==========
+const msgContainer = document.getElementById('messageBubbles');
+messages.forEach((m, i) => {
+  const bubble = document.createElement('div');
+  bubble.className = `msg-bubble msg-${m.side}`;
+  bubble.style.transitionDelay = `${i * 0.15}s`;
+  bubble.innerHTML = `
+    <div class="msg-text">${m.text}</div>
+    <div class="msg-urdu">${m.urdu}</div>
+    <div class="msg-from">${m.from}</div>
+  `;
+  msgContainer.appendChild(bubble);
+});
+
+// ========== RENDER PROMISES ==========
+const promiseContainer = document.getElementById('promiseList');
+promises.forEach((p, i) => {
+  const item = document.createElement('div');
+  item.className = 'promise-item';
+  item.style.transitionDelay = `${i * 0.1}s`;
+  item.innerHTML = `<span class="promise-icon">${p.icon}</span><p class="promise-text">${p.text}</p>`;
+  promiseContainer.appendChild(item);
+});
+
+// ========== FLOATING HEARTS ==========
+const heartsContainer = document.getElementById('heartsContainer');
+const heartChars = ['♥','❤','💕','💖','💗','💓','❣','💝'];
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'floating-heart';
+  h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+  h.style.animationDuration = (6 + Math.random() * 10) + 's';
+  h.style.animationDelay = Math.random() * 5 + 's';
+  h.style.color = ['#e8334a','#d4a847','#f7c5cc','#c2185b','#ff6b8a'][Math.floor(Math.random()*5)];
+  heartsContainer.appendChild(h);
+  setTimeout(() => h.remove(), 18000);
+}
+setInterval(spawnHeart, 600);
+
+// ========== STARS CANVAS ==========
+const canvas = document.getElementById('starsCanvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  stars = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.5 + 0.3,
+    a: Math.random(),
+    da: (Math.random() - 0.5) * 0.005
+  }));
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.a += s.da;
+    if (s.a < 0 || s.a > 1) s.da *= -1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(247,197,204,${s.a * 0.7})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// ========== CURSOR ==========
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+function animTrail() {
+  tx += (mx - tx) * 0.15; ty += (my - ty) * 0.15;
+  trail.style.left = tx + 'px'; trail.style.top = ty + 'px';
+  requestAnimationFrame(animTrail);
+}
+animTrail();
+
+// ========== TOUCH / CLICK EFFECTS ==========
+function createRipple(x, y) {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  r.style.left = x + 'px'; r.style.top = y + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 800);
+}
+
+function createParticles(x, y) {
+  const emojis = ['♥','✨','💕','⭐','🌹'];
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const angle = (i / 10) * Math.PI * 2;
+    const dist = 80 + Math.random() * 80;
+    p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    p.style.width = p.style.height = (6 + Math.random() * 8) + 'px';
+    p.style.background = ['#e8334a','#d4a847','#f7c5cc','#ff6b8a'][Math.floor(Math.random()*4)];
+    p.style.animationDuration = (0.5 + Math.random() * 0.5) + 's';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }
+}
+
+document.addEventListener('click', e => { createRipple(e.clientX, e.clientY); createParticles(e.clientX, e.clientY); });
+document.addEventListener('touchstart', e => {
+  Array.from(e.touches).forEach(t => { createRipple(t.clientX, t.clientY); createParticles(t.clientX, t.clientY); });
+}, { passive: true });
+
+// ========== SCROLL REVEAL ==========
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .msg-bubble, .promise-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
